@@ -1,10 +1,17 @@
 import OpenAI from "openai";
 
-const client = new OpenAI({
-  apiKey: process.env.DEEPSEEK_API_KEY,
-  baseURL: "https://api.deepseek.com",
-  timeout: 120000,
-});
+let client: OpenAI | null = null;
+
+function getClient() {
+  if (!client) {
+    client = new OpenAI({
+      apiKey: process.env.DEEPSEEK_API_KEY,
+      baseURL: "https://api.deepseek.com",
+      timeout: 120000,
+    });
+  }
+  return client;
+}
 
 export async function callLLM(
   systemPrompt: string,
@@ -15,7 +22,7 @@ export async function callLLM(
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const response = await client.chat.completions.create({
+      const response = await getClient().chat.completions.create({
         model: "deepseek-chat",
         messages: [
           { role: "system", content: systemPrompt },
