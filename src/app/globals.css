@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  color: #1c1c1e;
+  background: #faf9f7;
+  font-weight: 300;
+}
+
+/* Gradient Mesh 背景 */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(240, 144, 112, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(160, 200, 224, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 55% 85%, rgba(245, 192, 160, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(232, 216, 192, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 全页滚动容器 */
+.slides {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* 每个 slide 占满一屏 */
+.slide {
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.slide__inner {
+  max-width: min(90vw, 960px);
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Lesson Markdown 样式 */
+.lesson-markdown h1,
+.lesson-markdown h2,
+.lesson-markdown h3,
+.lesson-markdown h4 {
+  font-weight: 700;
+  color: #1c1c1e;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+.lesson-markdown h3 { font-size: 1.1rem; }
+.lesson-markdown h4 { font-size: 1rem; }
+.lesson-markdown p { margin-bottom: 0.75em; }
+.lesson-markdown ul,
+.lesson-markdown ol {
+  margin-left: 1.25em;
+  margin-bottom: 0.75em;
+}
+.lesson-markdown ul { list-style-type: disc; }
+.lesson-markdown ol { list-style-type: decimal; }
+.lesson-markdown li { margin-bottom: 0.25em; }
+.lesson-markdown strong { font-weight: 600; color: #1c1c1e; }
+.lesson-markdown code {
+  background: rgba(0,0,0,0.04);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.lesson-markdown pre {
+  background: #1c1c1e;
+  color: #f0f0f0;
+  padding: 1em 1.25em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+.lesson-markdown pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.lesson-markdown blockquote {
+  border-left: 3px solid #f09070;
+  padding-left: 1em;
+  color: #48484a;
+  margin-bottom: 0.75em;
+}
