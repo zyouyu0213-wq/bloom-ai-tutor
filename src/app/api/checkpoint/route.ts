@@ -94,9 +94,10 @@ async function evaluateAnswers(body: {
 
 根据掌握度决定下一步行动：
 - complete/basic → "next_lesson"
-- partial/not_understood → "supplementary"（建议重新学习）
+- partial → "socratic"（启动苏格拉底引导对话，帮学生想明白概念混淆）
+- not_understood → "supplementary"（差距太大，直接建议重新学习）
 
-输出 JSON 格式。`;
+当 masteryLevel = "partial" 时，keyMisconceptions 必须填写至少 1 条具体的概念混淆（不能为空数组），因为后续苏格拉底对话会以这些误区作为追问的起点。`;
 
   const answersText = answers
     .map(
@@ -117,8 +118,8 @@ ${answersText}
 {
   "masteryLevel": "complete" | "basic" | "partial" | "not_understood",
   "feedback": "整体反馈（2-3句话，具体说明哪些答得好、哪些需要改进）",
-  "nextAction": "next_lesson" | "supplementary",
-  "keyMisconceptions": ["如有误区，列出关键误区"]
+  "nextAction": "next_lesson" | "socratic" | "supplementary",
+  "keyMisconceptions": ["如有误区，列出关键误区（partial 时必填，至少 1 条）"]
 }`;
 
   const result = await callLLMForJSON<CheckpointResult>(

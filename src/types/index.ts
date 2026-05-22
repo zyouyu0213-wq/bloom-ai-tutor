@@ -66,6 +66,19 @@ export interface ChatMessage {
   content: string;
 }
 
+// 苏格拉底对话单轮记录
+export interface SocraticTurn {
+  question: string;
+  userAnswer: string;
+}
+
+// 苏格拉底 API 响应
+export interface SocraticResponse {
+  passed: boolean;
+  nextQuestion?: string;
+  feedback?: string;
+}
+
 // 学习阶段
 export type LearningPhase =
   | "topic_selection"

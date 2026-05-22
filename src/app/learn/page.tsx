@@ -7,6 +7,7 @@ import PreAssessment from "@/components/learn/PreAssessment";
 import SyllabusView from "@/components/learn/SyllabusView";
 import LessonView from "@/components/learn/LessonView";
 import CheckpointView from "@/components/learn/CheckpointView";
+import SocraticDialog from "@/components/learn/SocraticDialog";
 import type {
   LearnerLevel,
   LessonContent,
@@ -61,6 +62,9 @@ export default function LearnPage() {
   >([]);
   const [checkpointResult, setCheckpointResult] =
     useState<CheckpointResult | null>(null);
+  const [checkpointAnswers, setCheckpointAnswers] = useState<
+    { question: string; answer: string }[]
+  >([]);
 
   // Phase 1: Topic selected → generate assessment questions
   async function handleTopicSubmit(selectedTopic: string) {
@@ -139,6 +143,7 @@ export default function LearnPage() {
     setError(null);
     setCheckpointResult(null);
     setCheckpointQuestions([]);
+    setCheckpointAnswers([]);
 
     const lesson = activeSyllabus[currentLessonIndex];
     try {
@@ -202,6 +207,7 @@ export default function LearnPage() {
     if (!lessonContent) return;
     setLoading(true);
     setError(null);
+    setCheckpointAnswers(answers);
 
     try {
       const res = await fetch("/api/checkpoint", {
@@ -218,6 +224,9 @@ export default function LearnPage() {
       if (!res.ok) throw new Error("Failed to evaluate checkpoint");
       const result: CheckpointResult = await res.json();
       setCheckpointResult(result);
+      if (result.nextAction === "socratic") {
+        setPhase("socratic");
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "评估失败");
     } finally {
@@ -233,6 +242,7 @@ export default function LearnPage() {
       setLessonContent(null);
       setCheckpointQuestions([]);
       setCheckpointResult(null);
+      setCheckpointAnswers([]);
       setPhase("result");
       return;
     }
@@ -241,6 +251,7 @@ export default function LearnPage() {
     setLessonContent(null);
     setCheckpointQuestions([]);
     setCheckpointResult(null);
+    setCheckpointAnswers([]);
     setLoading(true);
     setError(null);
 
@@ -273,6 +284,7 @@ export default function LearnPage() {
   function handleRetry() {
     setCheckpointQuestions([]);
     setCheckpointResult(null);
+    setCheckpointAnswers([]);
     setPhase("studying"); // Go back to lesson content
   }
 
@@ -370,6 +382,21 @@ export default function LearnPage() {
                 isLastLesson={
                   currentLessonIndex === syllabusData.totalLessons - 1
                 }
+              />
+            )}
+
+          {/* Phase: Socratic dialog */}
+          {phase === "socratic" &&
+            lessonContent &&
+            checkpointResult &&
+            checkpointAnswers.length > 0 && (
+              <SocraticDialog
+                lessonTitle={lessonContent.title}
+                coreConcept={lessonContent.coreConcept}
+                checkpointResult={checkpointResult}
+                checkpointAnswers={checkpointAnswers}
+                onPass={handleNextLesson}
+                onFail={handleRetry}
               />
             )}
 
