@@ -72,7 +72,6 @@ export default function SocraticDialog({
   }, [turns, currentQuestion, passFeedback]);
 
   const turnNumber = turns.length + 1;
-  const isLastTurn = turnNumber >= MAX_TURNS;
 
   async function handleSubmit() {
     if (!input.trim() || loading) return;
